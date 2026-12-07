@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Surya S | 3D Interactive Software Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Interactive 3D portfolio of Surya S — Software Developer specializing in Java, Spring Boot, REST APIs, Selenium WebDriver automation, MySQL, and Fleet Telemetry Systems."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Fullscreen Interactive 3D Canvas -->
+    <div id="canvas-container" aria-label="Interactive 3D telemetry visualization"></div>
+    <div class="canvas-vignette"></div>
+
+    <!-- Hover Tooltip & Node Inspector HUD -->
+    <div id="node-tooltip" class="node-tooltip"></div>
+
+    <aside id="hud-inspector" class="hud-inspector" aria-live="polite">
+      <div class="hud-inspector-header">
+        <div>
+          <div id="hud-kicker" class="hud-inspector-kicker">3D Telemetry Node</div>
+          <h4 id="hud-title">Java & Spring Boot</h4>
+        </div>
+        <button id="hud-close" class="hud-close" aria-label="Close inspector">&times;</button>
+      </div>
+      <p id="hud-desc"></p>
+      <div id="hud-tags" class="hud-tags"></div>
+    </aside>
+
+    <!-- Toast Feedback -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Top Glass Navigation -->
+    <header class="topbar">
+      <a href="#hero" class="brand">
+        <span class="brand-dot"></span>
+        <span>SURYA.S // 3D</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about" data-nav="about">About</a></li>
+        <li><a href="#experience" data-nav="experience">Experience</a></li>
+        <li><a href="#projects" data-nav="projects">3D Projects</a></li>
+        <li><a href="#skills" data-nav="skills">Skills</a></li>
+        <li><a href="#education" data-nav="education">Education</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
+      <div class="topbar-actions">
+        <button id="btn-pulse-top" class="btn btn-glass btn-sm" title="Send telemetry pulse through 3D nodes">
+          ⚡ Pulse 3D
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm">Hire / Connect</a>
+      </div>
+    </header>
+
+    <!-- Bottom 3D Interactive Dock -->
+    <div class="hud-dock">
+      <div class="hud-status">
+        <span class="pulse-dot"></span>
+        <span id="hud-section-label">VIEW: HERO TELEMETRY</span>
+      </div>
+      <button id="btn-free-orbit" class="btn btn-glass btn-sm btn-orbit" title="Toggle Free 3D Orbit & Zoom">
+        🛰️ Explore 3D Scene
+      </button>
+      <button id="btn-reset-view" class="btn btn-glass btn-sm" title="Reset 3D camera">
+        ↺ Reset View
+      </button>
+    </div>
+
+    <!-- Foreground Portfolio Sections -->
+    <main class="page-shell">
+      <!-- HERO -->
+      <section id="hero" class="hero" data-section="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-badge">
+              <span>●</span> Available for Backend &amp; Full-Stack Roles · Chennai, India
+            </div>
+            <h1>
+              Hi, I’m <span class="gradient-text">Surya S</span>
+            </h1>
+            <p class="hero-role">Software Developer | Java &amp; Backend Automation</p>
+            <p class="hero-summary" id="hero-summary"></p>
+
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary">Explore 3D Systems ↓</a>
+              <button id="hero-orbit-btn" class="btn btn-glass">Interact with 3D Globe 🛰️</button>
+              <a href="mailto:suryaspr3@gmail.com" class="btn btn-glass">Email Me</a>
+            </div>
+
+            <div class="hero-metrics" id="hero-metrics"></div>
+
+            <p class="hero-hint">
+              💡 Tip: Click any orbiting 3D tech crystal in the scene or toggle <strong>Explore 3D Scene</strong> below to drag &amp; zoom freely.
+            </p>
+          </div>
+
+          <div class="portrait-stage">
+            <div class="portrait-card tilt-card" id="portrait-card">
+              <div class="portrait-inner">
+                <img src="./surya.jpg" alt="Surya S — Software Developer Portrait" />
+                <div class="portrait-overlay">
+                  <div>
+                    <div class="portrait-name">SURYA S</div>
+                    <div class="portrait-loc">Chennai, Tamil Nadu</div>
+                  </div>
+                  <span class="status-pill">Java · Spring Boot</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" data-section="about">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">01 // Developer Profile</div>
+            <h2 class="section-title">Engineering Reliable Backend &amp; Fleet Telemetry</h2>
+            <p class="section-subtitle">
+              Bridging automated data collection, resilient backend APIs, and operational dashboards.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="glass-card tilt-card">
+              <h3 style="font-family: var(--font-display); margin-bottom: 12px;">Professional Summary</h3>
+              <p id="about-summary" style="color: var(--text-secondary); margin-bottom: 20px;"></p>
+              <div class="tag-row">
+                <span class="tag tag-amber">Java &amp; Spring Boot</span>
+                <span class="tag">Selenium WebDriver</span>
+                <span class="tag">REST API Integration</span>
+                <span class="tag">MySQL Telemetry</span>
+                <span class="tag">Android (Java)</span>
+              </div>
+            </div>
+
+            <div class="glass-card about-facts">
+              <div class="fact-row">
+                <span class="fact-label">CURRENT ROLE</span>
+                <span class="fact-value">Software Developer @ LET US SUPPORT</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-label">LOCATION</span>
+                <span class="fact-value">Chennai, Tamil Nadu, India</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-label">EDUCATION</span>
+                <span class="fact-value">B.Tech IT (78%) · Mahendra Engg. College</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-label">LANGUAGES</span>
+                <span class="fact-value">Tamil, English</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" data-section="experience">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">02 // Professional Experience</div>
+            <h2 class="section-title">Production Fleet &amp; GPS Backend Support</h2>
+          </div>
+
+          <div id="experience-list"></div>
+        </div>
+      </section>
+
+      <!-- 3D INTERACTIVE PROJECTS -->
+      <section id="projects" data-section="projects">
+        <div class="container projects-layout">
+          <div class="section-header" style="margin-bottom: 8px;">
+            <div class="section-kicker">03 // Interactive 3D System Architecture</div>
+            <h2 class="section-title">Projects in Live 3D Pipeline View</h2>
+            <p class="section-subtitle">
+              Switch between systems below to morph the 3D scene into that project’s live data pipeline. Click any 3D stage node to inspect it.
+            </p>
+          </div>
+
+          <div class="pipeline-banner">
+            <div class="pipeline-tabs" id="project-tabs"></div>
+            <button id="btn-pipeline-pulse" class="btn btn-primary btn-sm">⚡ Simulate Data Flow</button>
+          </div>
+
+          <div class="pipeline-viewport-spacer">
+            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--cyan);">
+              ▲ LIVE 3D PIPELINE STAGE — Click any floating 3D module above or select a stage card below
+            </span>
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+              Real-time Three.js Spline Telemetry
+            </span>
+          </div>
+
+          <div class="pipeline-stages-grid" id="pipeline-stages"></div>
+
+          <div class="projects-cards" id="projects-cards"></div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" data-section="skills">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">04 // Technical Skills</div>
+            <h2 class="section-title">Interactive Tech Stack Constellation</h2>
+            <p class="section-subtitle">
+              Click a skill or 3D crystal to trigger a telemetry pulse across the 3D constellation.
+            </p>
+          </div>
+
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- EDUCATION & LANGUAGES -->
+      <section id="education" data-section="education">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">05 // Academic &amp; Languages</div>
+            <h2 class="section-title">Education &amp; Communication</h2>
+          </div>
+
+          <div class="edu-grid" id="edu-grid"></div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" data-section="contact">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker">06 // Get In Touch</div>
+            <h2 class="section-title">Let’s Build Reliable Systems Together</h2>
+            <p class="section-subtitle">
+              Open to Java, Spring Boot, Backend Automation, and Full-Stack Software Developer opportunities.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="glass-card">
+              <h3 style="font-family: var(--font-display); margin-bottom: 8px;">Direct Contact</h3>
+              <p style="color: var(--text-secondary); font-size: 0.92rem;">
+                Reach out directly via email or phone, or copy my contact details in one click.
+              </p>
+
+              <div class="contact-items">
+                <div class="contact-item">
+                  <div>
+                    <small>EMAIL</small>
+                    <strong>suryaspr3@gmail.com</strong>
+                  </div>
+                  <button class="btn btn-glass btn-sm copy-btn" data-copy="suryaspr3@gmail.com">Copy</button>
+                </div>
+                <div class="contact-item">
+                  <div>
+                    <small>PHONE</small>
+                    <strong>+91-7639017007</strong>
+                  </div>
+                  <button class="btn btn-glass btn-sm copy-btn" data-copy="+91-7639017007">Copy</button>
+                </div>
+                <div class="contact-item">
+                  <div>
+                    <small>LOCATION</small>
+                    <strong>Chennai, Tamil Nadu, India</strong>
+                  </div>
+                  <a href="mailto:suryaspr3@gmail.com?subject=Portfolio%20Inquiry%20-%20Surya%20S" class="btn btn-primary btn-sm">Email</a>
+                </div>
+              </div>
+
+              <div class="hero-cta" style="margin-top: 22px;">
+                <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="btn btn-glass btn-sm">LinkedIn Profile ↗</a>
+                <a href="https://github.com" target="_blank" rel="noreferrer" class="btn btn-glass btn-sm">GitHub ↗</a>
+              </div>
+            </div>
+
+            <form id="contact-form" class="glass-card contact-form">
+              <h3 style="font-family: var(--font-display);">Send a Quick Message</h3>
+              <div class="form-field">
+                <label for="sender-name">Your Name</label>
+                <input id="sender-name" name="name" type="text" placeholder="e.g. Recruiter / Hiring Manager" required />
+              </div>
+              <div class="form-field">
+                <label for="sender-email">Your Email</label>
+                <input id="sender-email" name="email" type="email" placeholder="you@company.com" required />
+              </div>
+              <div class="form-field">
+                <label for="sender-msg">Message</label>
+                <textarea id="sender-msg" name="message" rows="4" placeholder="Tell me about the role or project..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Transmit Message ⚡</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="container">
+          Designed &amp; Engineered in 3D for <strong>Surya S</strong> · Software Developer (Java &amp; Backend Automation)
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
